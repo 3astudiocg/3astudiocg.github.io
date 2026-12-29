@@ -39,9 +39,8 @@ function prikaziProjekat(p) {
        <dl>${Object.entries(p.podaci).map(([k, v]) => `<div><dt>${bezbjedno(k)}</dt><dd>${bezbjedno(v)}</dd></div>`).join("")}</dl>
      </aside>`;
   const hrbat = glavni.querySelector(".hrbat");
-  hrbat.onclick = e => {
+  hrbat.onclick = () => {
     if (!telefon.matches) postaviInfo(!$("s-projekat").classList.contains("info-otvoren"));
-    else if (e.target.closest("button")) $("info").scrollIntoView();
   };
   hrbat.onmouseenter = proviri;
   postaviInfo(false);
@@ -65,24 +64,36 @@ function postaviInfo(otvoren) {
   d.setAttribute("aria-expanded", otvoren);
   d.textContent = otvoren ? "Zatvori" : "Info";
 }
-telefon.addEventListener("change", () => postaviInfo(false));
+telefon.addEventListener("change", () => { postaviInfo(false); postaviMeni(location.hash === "#projekti" && !telefon.matches); });
 
 /* Otvaranje: gornji papir klizi lijevo i otkriva projekte i meni */
 function postaviMeni(otvoren) {
   document.body.classList.toggle("otvoren", otvoren);
   burger.setAttribute("aria-expanded", otvoren);
   burger.setAttribute("aria-label", otvoren ? "Zatvori meni" : "Otvori meni i projekte");
-  glavni.inert = otvoren;
-  $("meni").inert = $("pregled").inert = !otvoren;
+  /* na telefonu #projekti prikazuje samo papir s projektima, a meni je zaseban */
+  const samoProjekti = telefon.matches && location.hash === "#projekti";
+  document.body.classList.toggle("projekti", samoProjekti);
+  glavni.inert = otvoren || samoProjekti;
+  if (telefon.matches && !otvoren && document.body.classList.contains("na-projektu")) burger.setAttribute("aria-label", "Nazad na projekte");
+  $("meni").inert = !otvoren;
+  $("pregled").inert = telefon.matches ? otvoren || !samoProjekti : !otvoren;
 }
 const jeOtvoren = () => document.body.classList.contains("otvoren");
-burger.onclick = () => postaviMeni(!jeOtvoren());
-$("papir-projekti").onclick = () => { if (!jeOtvoren()) postaviMeni(true); };
+burger.onclick = () => {
+  if (telefon.matches && !jeOtvoren() && document.body.classList.contains("na-projektu")) location.hash = "projekti";
+  else postaviMeni(!jeOtvoren());
+};
+$("papir-projekti").onclick = () => {
+  if (!telefon.matches) { if (!jeOtvoren()) postaviMeni(true); return; }
+  if (location.hash !== "#projekti") location.hash = "projekti";
+  else if (jeOtvoren()) postaviMeni(false);
+};
 document.addEventListener("click", e => {
   const a = e.target.closest('a[href^="#"]');
   if (!a) return;
   /* logo na početnoj ne radi ništa, samo zatvori meni ako je otvoren */
-  if (a.classList.contains("logo") && !$("s-pocetna").hidden) { e.preventDefault(); postaviMeni(false); return; }
+  if (a.classList.contains("logo") && !$("s-pocetna").hidden && location.hash !== "#projekti") { e.preventDefault(); postaviMeni(false); return; }
   if (a.getAttribute("href") === location.hash) postaviMeni(false);
 });
 addEventListener("keydown", e => {
@@ -96,6 +107,7 @@ function prikaziSadrzaj() {
   const h = location.hash.slice(1);
   const p = PROJEKTI.find(x => x.id === h);
   const s = p ? "projekat" : (h in STRANICE ? h : "pocetna");
+  document.body.classList.toggle("na-projektu", !!p);
   if (p) prikaziProjekat(p);
   if (s === "pocetna") prikaziPocetnu();
   for (const el of glavni.querySelectorAll(":scope > section")) el.hidden = el.id !== "s-" + s;
@@ -116,14 +128,16 @@ let prelaz = 0;
 async function promijeniStranicu() {
   const moj = ++prelaz, klase = document.body.classList;
   klase.remove("cekanje", "prvi");
-  if (location.hash === "#projekti") { klase.remove("van"); prikaziSadrzaj(); postaviMeni(true); return; }
-  const vecSklonjen = jeOtvoren();
+  if (location.hash === "#projekti" && !telefon.matches) { klase.remove("van"); prikaziSadrzaj(); postaviMeni(true); return; }
+  const vecSklonjen = jeOtvoren() || klase.contains("projekti");
   klase.add("van");
-  if (!vecSklonjen && !matchMedia("(prefers-reduced-motion: reduce)").matches) await pauza(820);
+  if (!vecSklonjen && !matchMedia("(prefers-reduced-motion: reduce)").matches) await pauza(telefon.matches ? 670 : 820);
   if (moj !== prelaz) return;
   prikaziSadrzaj();
+  if (location.hash === "#projekti") { postaviMeni(false); klase.remove("van"); return; }
   await slikaSpremna();
   if (moj !== prelaz) return;
+  if (telefon.matches && !klase.contains("na-projektu")) $("papir-projekti").scrollTop = 0;
   postaviMeni(false);
   klase.remove("van");
   (!telefon.matches && glavni.querySelector("section:not([hidden]) > .galerija") || glavni).focus({ preventScroll: true });
@@ -133,7 +147,7 @@ addEventListener("hashchange", promijeniStranicu);
 /* Prvo otvaranje sajta */
 document.body.classList.add("cekanje");
 prikaziSadrzaj();
-postaviMeni(location.hash === "#projekti");
+postaviMeni(location.hash === "#projekti" && !telefon.matches);
 slikaSpremna().then(() => {
   if (!document.body.classList.contains("cekanje")) return;
   document.body.classList.replace("cekanje", "prvi");
