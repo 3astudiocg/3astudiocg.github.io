@@ -1,0 +1,126 @@
+@font-face{font-family:Fahkwang;font-weight:300;font-display:swap;src:url(fontovi/fahkwang-latin-ext-300-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Fahkwang;font-weight:300;font-display:swap;src:url(fontovi/fahkwang-latin-300-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Fahkwang;font-weight:400;font-display:swap;src:url(fontovi/fahkwang-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Fahkwang;font-weight:400;font-display:swap;src:url(fontovi/fahkwang-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Fahkwang;font-weight:500;font-display:swap;src:url(fontovi/fahkwang-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Fahkwang;font-weight:500;font-display:swap;src:url(fontovi/fahkwang-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+
+:root{
+  --boja:#686868;        /* sav tekst i logo */
+  --svijetla:#a3a3a3;    /* naziv i Info na ivici projekta */
+  --linija:#d4d4d4;
+  --rub:20px;            /* bijela margina papira */
+  --sjenka:3px 0 20px rgba(0,0,0,.42);
+  --klizanje:.8s cubic-bezier(.65,0,.15,1);
+  /* širine papira */
+  --p1:71vw; --p2-zatvoren:75vw; --p2:51vw}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden}
+/* skrolovanje radi, ali se traka ne vidi */
+*{scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+body{color-scheme:light;background:#fff;color:var(--boja);font:400 16px/1.65 Fahkwang,sans-serif}
+img{display:block;width:100%;height:auto}
+a{color:inherit;text-underline-offset:.3em;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--boja);outline-offset:4px}
+main:focus,.galerija:focus{outline:0}
+h1,h2,.uvod{font-weight:300}
+h1{font-size:clamp(32px,3.6vw,48px);line-height:1.15}
+strong{font-weight:400}
+small{display:block;font-size:14px;color:#767676}
+button{border:0;background:none;color:inherit;cursor:pointer;font:inherit;padding:0}
+ul{list-style:none;padding:0}
+.skriveno{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Papir 1: sadržaj */
+main{position:fixed;inset:0 auto 0 0;width:var(--p1);z-index:3;background:#fff;box-shadow:var(--sjenka);overflow:hidden auto;transition:transform var(--klizanje)}
+.otvoren main,.van main{transform:translateX(-104%)}   /* van = kratko, dok se mijenja stranica */
+
+/* Papir 2: pregled projekata */
+#papir-projekti{position:fixed;inset:0 auto 0 0;width:var(--p2);z-index:2;background:#fff;box-shadow:var(--sjenka);overflow:hidden auto;
+  transform:translateX(calc(var(--p2-zatvoren) - var(--p2)));transition:transform var(--klizanje);cursor:pointer}
+#papir-projekti{clip-path:inset(0 -60px 0 3px)}   /* sjenka samo desno, lijeva ivica se ne vidi */
+.otvoren #papir-projekti{transform:none;cursor:auto}
+body:not(.otvoren) #papir-projekti{overflow:hidden}
+#pregled{columns:2;column-gap:var(--rub);padding:var(--rub) var(--rub) 40px calc(var(--rub)*2)}
+#pregled a{display:block;break-inside:avoid;margin-bottom:56px;text-decoration:none}
+#pregled img{filter:grayscale(1);transition:filter .5s}
+#pregled a:hover img,#pregled a:focus-visible img{filter:none}
+#pregled strong{display:block;margin-top:10px;font-size:19px;font-weight:300;line-height:1.35}
+
+/* Papir 3: meni i logo */
+#meni{position:fixed;z-index:1;left:calc(var(--p2) + 3vw);top:0;bottom:0;width:20vw;padding-top:84px;overflow-y:auto}
+#meni h2{font-size:22px;margin-bottom:14px}
+#meni ul{margin-bottom:56px}
+#meni li{border-bottom:1px solid var(--linija)}
+#meni li a{display:block;padding:10px 0;line-height:1.4;text-decoration:none}
+#meni li a:hover,#meni a[aria-current]{color:#000}
+.logo{position:fixed;z-index:1;right:36px;bottom:36px;width:min(190px,17vw)}
+#burger{position:fixed;z-index:5;right:26px;top:16px;width:48px;height:48px;display:grid;place-content:center;gap:9px}
+#burger i{width:34px;height:1px;background:var(--boja);transition:transform .4s,opacity .2s}
+.otvoren #burger i:nth-child(1){transform:translateY(10px) rotate(45deg)}
+.otvoren #burger i:nth-child(2){opacity:0}
+.otvoren #burger i:nth-child(3){transform:translateY(-10px) rotate(-45deg)}
+
+/* Početna */
+#s-pocetna{height:100%;padding:var(--rub)}
+#s-pocetna img{height:100%;object-fit:cover;object-position:var(--fokus) 70%}
+
+/* Prvo otvaranje sajta: sadržaj se pojavi postepeno (fade) */
+.cekanje main>section{opacity:0}
+.prvi main>section{animation:pojavljivanje 1.6s ease-out}
+@keyframes pojavljivanje{from{opacity:0}}
+
+/* Projekat */
+#s-projekat{--ivica:48px;--info:min(540px,72%);position:absolute;inset:0;overflow:hidden}
+.galerija{position:absolute;inset:0 auto 0 0;width:calc(var(--p1) - var(--ivica));z-index:1;overflow:hidden auto;background:#fff;box-shadow:var(--sjenka);
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:var(--rub);align-content:start;transition:transform var(--klizanje)}
+.info-otvoren .galerija{transform:translateX(calc(-1*min(540px,72cqw)))}
+#s-projekat{container-type:size}
+.galerija figure{grid-column:1/-1}
+.galerija .pola{grid-column:auto}
+.sljedeci{grid-column:1/-1;padding:28px 0;font-size:19px;font-weight:300}
+.hrbat{cursor:pointer;position:absolute;inset:0 0 0 auto;width:var(--ivica);writing-mode:vertical-rl;display:flex;align-items:center;justify-content:space-between;
+  padding:22px 0;color:var(--svijetla);font-size:14px;font-weight:300}
+.hrbat h1{font-size:inherit;line-height:1.2}
+.hrbat button{writing-mode:inherit;padding:14px;margin-bottom:-14px;transition:color .3s}
+.hrbat button:hover,.info-otvoren .hrbat button{color:var(--boja)}
+aside{position:absolute;inset:0 var(--ivica) 0 auto;width:var(--info);overflow-y:auto;padding:22px 20px 40px 44px}
+aside h2{font-size:30px;line-height:1.2;margin-bottom:28px}
+aside p{margin-bottom:1em}
+dl{margin-top:32px}
+dl div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:9px 0;border-top:1px solid var(--linija)}
+dt{color:#767676}dd{margin:0}
+
+/* O nama, Kontakt */
+.tekst{padding:22px 44px 80px}
+.uvod{font-size:clamp(21px,2.2vw,30px);line-height:1.4;max-width:24em;margin:clamp(48px,16vh,170px) 0 48px;overflow-wrap:anywhere}
+.kolone{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:36px 56px;max-width:900px}
+.kolone strong{font-weight:500}
+
+/* Telefon i tablet: traka gore, papir preko menija i projekata */
+@media(max-width:900px){
+  :root{--rub:12px}
+  #s-pocetna img{object-position:var(--fokus-telefon) 70%}
+  header{position:fixed;inset:0 0 auto;height:60px;z-index:5;background:#fff}
+  .logo{left:16px;right:auto;bottom:auto;top:10px;width:56px}
+  #burger{right:10px;top:6px}
+  main{inset:60px auto 0 0;width:calc(100% - 14px);box-shadow:3px 0 14px rgba(0,0,0,.35)}
+  .otvoren main,.van main{transform:translateX(-108%)}
+  #podloga{position:fixed;inset:60px 0 0;overflow-y:auto;visibility:hidden;transition:visibility 0s .8s}
+  .otvoren #podloga,.van #podloga{visibility:visible;transition-delay:0s}
+  #meni,#papir-projekti{position:static;width:auto;transform:none;box-shadow:none;clip-path:none;overflow:visible!important}
+  #meni{padding:20px 18px 0}
+  #meni ul{margin-bottom:36px}
+  #pregled{columns:1;padding:8px 18px 32px}
+  #pregled a{margin-bottom:40px}
+  #s-projekat{position:static;overflow:visible;container-type:normal}
+  .hrbat{cursor:auto;position:sticky;top:0;z-index:2;width:auto;writing-mode:horizontal-tb;background:#fff;padding:0 14px;gap:12px}
+  .hrbat button{margin:0 -14px 0 0}
+  .galerija{position:static;width:auto;box-shadow:none;overflow:visible;gap:8px;padding:0 12px 12px;transform:none!important}
+  aside{position:static;width:auto;padding:28px 18px 56px;scroll-margin-top:48px}
+  .tekst{padding:24px 18px 64px}
+}
+@media(hover:none){#pregled img{filter:grayscale(1)}#pregled a:active img{filter:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

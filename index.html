@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="cnr">
+<head>
+<meta charset="utf-8">
+<title>3A Studio, arhitektura, Podgorica</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="3A Studio je arhitektonski studio iz Podgorice. Projektovanje, izvođenje i upravljanje nekretninama.">
+<meta property="og:title" content="3A Studio, arhitektura">
+<meta property="og:description" content="Arhitektonski studio iz Podgorice.">
+<link rel="icon" href="slike/ikona.png">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+
+<!-- Papir 3 (najdonji): meni.  Papir 2: pregled projekata.  Papir 1 (gornji): sadržaj -->
+<div id="podloga">
+  <nav id="meni" aria-label="Glavni meni">
+    <h2>Projekti</h2>
+    <ul id="lista-projekata"></ul>
+    <ul>
+      <li><a href="#o-nama">O nama</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+  </nav>
+  <section id="papir-projekti" aria-label="Pregled projekata"><div id="pregled"></div></section>
+</div>
+
+<main id="papir-glavni" tabindex="-1">
+  <!-- Početna i stranice projekata prave se iz fajla projekti.js -->
+  <section id="s-pocetna" hidden></section>
+  <section id="s-projekat" hidden></section>
+
+  <section id="s-o-nama" class="tekst" hidden>
+    <h1>O nama</h1>
+    <p class="uvod">Mi smo 3A Studio, strastveni arhitektonski tim sa sjedištem u Podgorici, Crna Gora.</p>
+    <div class="kolone">
+      <p>Mi smo tim koji je predan umjetnosti arhitekture i posvećen stvaranju inspirativnih i funkcionalnih prostora. Osnivači, arhitekte Stefan Vlahović i Dragić Marković, kombinuju svoje bogato iskustvo i kreativnost kako bi oblikovali pejzaž našeg regiona.</p>
+      <p>Naša stručnost obuhvata projektovanje, izvođenje i upravljanje nekretninama, a naša strast prema detaljima i visoki standardi kvaliteta osiguravaju da svaki projekat bude remek-djelo. Mi smo više od arhitekata: mi smo tvorci prostora koji inspirišu i oblikuju budućnost Crne Gore i regiona.</p>
+    </div>
+  </section>
+
+  <section id="s-kontakt" class="tekst" hidden>
+    <h1>Kontakt</h1>
+    <p class="uvod"><a href="mailto:3astudiocg@gmail.com">3astudiocg@gmail.com</a></p>
+    <div class="kolone">
+      <p><strong>Stefan Vlahović</strong><br>spec. sci. arh.<br><a href="tel:+38267553129">+382 67 553 129</a></p>
+      <p><strong>Dragić Marković</strong><br>spec. sci. arh.<br><a href="tel:+38267028118">+382 67 028 118</a></p>
+      <p><strong>Instagram</strong><br><a href="https://www.instagram.com/3a_studio_me/" target="_blank" rel="noopener">@3a_studio_me</a></p>
+      <p><strong>Studio</strong><br>Podgorica, Crna Gora</p>
+    </div>
+  </section>
+
+  <noscript><p style="padding:24px">Za pregled projekata uključite JavaScript. Kontakt: 3astudiocg@gmail.com</p></noscript>
+</main>
+
+<header>
+  <a class="logo" href="#pocetna"><picture><source media="(max-width: 900px)" srcset="slike/simbol.png" width="400" height="285"><img src="slike/logo.png" alt="3A Studio, početna" width="900" height="796"></picture></a>
+  <button id="burger" type="button" aria-expanded="false" aria-label="Otvori meni i projekte"><i></i><i></i><i></i></button>
+</header>
+
+<script src="projekti.js"></script>
+<script src="skripta.js"></script>
+</body>
+</html>
